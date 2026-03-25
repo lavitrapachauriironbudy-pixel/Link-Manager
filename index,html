@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Tailwind -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <title>Links Manager.com | Manage your learning links</title>
+
+    <style>
+        body{
+            background: linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+            color:white;
+            padding:20px;
+        }
+
+        h1{
+            text-align:center;
+            margin:40px 0 20px;
+            font-size:40px;
+            text-shadow:0 0 15px cyan;
+            animation: glow 2s infinite alternate;
+        }
+
+        @keyframes glow{
+            from{ text-shadow:0 0 10px cyan; }
+            to{ text-shadow:0 0 25px #00ffff; }
+        }
+
+        section{
+            background: rgba(255,255,255,0.08);
+            backdrop-filter: blur(12px);
+            padding:20px;
+            margin:15px auto;
+            border-radius:15px;
+            max-width:800px;
+            border:1px solid rgba(255,255,255,0.2);
+            transition:0.4s;
+            opacity:0;
+            transform:translateY(40px);
+        }
+
+        section.show{
+            opacity:1;
+            transform:translateY(0);
+        }
+
+        section:hover{
+            transform: scale(1.04);
+            box-shadow:0 0 20px cyan;
+        }
+
+        h2{
+            color:#00e6e6;
+            font-size:20px;
+        }
+
+        a{
+            display:inline-block;
+            margin-top:8px;
+            padding:6px 14px;
+            border-radius:20px;
+            background: linear-gradient(45deg,#00ffff,#0077ff);
+            color:white;
+            text-decoration:none;
+            transition:0.3s;
+        }
+
+        a:hover{
+            transform:scale(1.1);
+            background: linear-gradient(45deg,#ffcc00,#ff6600);
+            /* ===== ADVANCED CSS START ===== */
+
+:root{
+    --primary:#00ffff;
+    --secondary:#0077ff;
+    --accent:#ffcc00;
+}
+
+body.light{
+    background: #f5f5f5;
+    color:#111;
+}
+
+.search-box{
+    display:block;
+    margin:20px auto;
+    padding:10px;
+    width:90%;
+    max-width:500px;
+    border-radius:20px;
+    border:none;
+    outline:none;
+    font-size:16px;
+}
+
+.toggle-btn{
+    position:fixed;
+    top:20px;
+    right:20px;
+    padding:10px 15px;
+    border-radius:20px;
+    cursor:pointer;
+    background:var(--primary);
+    color:black;
+    font-weight:bold;
+}
+
+.favorite{
+    float:right;
+    cursor:pointer;
+    font-size:18px;
+    color:gray;
+}
+
+.favorite.active{
+    color:gold;
+}
+
+#topBtn{
+    position:fixed;
+    bottom:30px;
+    right:30px;
+    padding:10px 15px;
+    border:none;
+    border-radius:50%;
+    background:cyan;
+    cursor:pointer;
+    display:none;
+}
+
+.ripple{
+    position:relative;
+    overflow:hidden;
+}
+
+.ripple span{
+    position:absolute;
+    border-radius:50%;
+    transform:scale(0);
+    animation:ripple 0.6s linear;
+    background:rgba(255,255,255,0.5);
+}
+
+@keyframes ripple{
+    to{
+        transform:scale(4);
+        opacity:0;
+    }
+}
+
+.mouse-glow{
+    position:fixed;
+    width:150px;
+    height:150px;
+    background:radial-gradient(circle, rgba(0,255,255,0.4), transparent);
+    pointer-events:none;
+    transform:translate(-50%,-50%);
+    z-index:999;
+}
+
+.fade-in{
+    animation:fadeIn 1s ease forwards;
+}
+
+@keyframes fadeIn{
+    from{opacity:0;}
+    to{opacity:1;}
+}
+
+/* ===== ADVANCED CSS END ===== */
+        }
+    </style>
+</head>
+
+<body class="container">
+
+<!-- Audio -->
+<!-- <audio id="clickSound" src="https://www.soundjay.com/buttons/sounds/button-16.mp3" preload="auto" controls ></audio> -->
+
+<h1 class="text-center">Web Development</h1>
+<input type="text" id="search" class="search-box" placeholder="Search anything...">
+
+<button class="toggle-btn" onclick="toggleTheme()">🌙</button>
+
+<div class="mouse-glow" id="glow"></div>
+
+<button id="topBtn" onclick="scrollToTop()">↑</button>
+
+<section class="shadow-lg">
+    <h2>Main Playlist for web development <big>Sigma Web development</big></h2>
+    <p><a href="https://www.youtube.com/playlist?list=PLu0W_9lII9agq5TrH9XLIKQvv0iaF2X3w" target="_blank">Click here</a> to go Sigma Web Development Playlist</p>
+</section>
+
+<section>
+    <h2>Tailwind Css Playlist for web development <big>Tailwind Css In hindi</big></h2>
+    <p><a href="https://www.youtube.com/playlist?list=PLu0W_9lII9ahwFDuExCpPFHAK829Wto2O" target="_blank">Click here</a> to go Tailwind Css In hindi Playlist</p>
+</section>
+
+<section>
+    <h2>Java Script Playlist for web development <big>Javascript Tutorial for beginners in hindi</big></h2>
+    <p><a href="https://www.youtube.com/playlist?list=PLu0W_9lII9ahR1blWXxgSlL4y9iQBnLpR" target="_blank">Click here</a> to go Javascript Tutorial for beginners in hindi Playlist</p>
+</section>
+
+<section>
+    <h2>Next.js Playlist for web development <big>Next.js Tutorial for beginners in hindi</big></h2>
+    <p><a href="https://www.youtube.com/playlist?list=PLu0W_9lII9agtWvR_TZdb_r0dNI8-lDwG" target="_blank">Click here</a> to go Next.js Tutorial for beginners in hindi Playlist</p>
+</section>
+
+<section>
+    <h2>React.js Playlist for web development <big>React.js Tutorial for beginners in hindi</big></h2>
+    <p><a href="https://www.youtube.com/playlist?list=PLu0W_9lII9agx66oZnT6IyhcMIbUMNMdt" target="_blank">Click here</a> to go React.js Tutorial for beginners in hindi Playlist</p>
+</section>
+
+<section>
+    <h2>Css One shot for web development <big>Css One shot Tutorial for beginners in hindi</big></h2>
+    <p><a href="https://youtu.be/Edsxf_NBFrw" target="_blank">Click here</a></p>
+</section>
+
+<section>
+    <h2>Js one shot for web development <big>Java Script Tutorial for beginners in hindi</big></h2>
+    <p><a href="https://youtu.be/hKB-YGF14SY" target="_blank">Click here</a></p>
+</section>
+
+<section>
+    <h2>React js One shot for web development <big>React Js one shot Tutorial for beginners in hindi</big></h2>
+    <p><a href="https://youtu.be/RGKi6LSPDLU" target="_blank">Click here</a></p>
+</section>
+
+<section>
+    <h2>Node Js one shot for web development <big>Node.js one shot Tutorial for beginners in hindi</big></h2>
+    <p><a href="https://youtu.be/BLl32FvcdVM" target="_blank">Click here</a></p>
+</section>
+
+<section>
+    <h2>Express Js one shot one shot for web development <big>Express.js one shot Tutorial for beginners in hindi</big></h2>
+    <p><a href="https://youtu.be/7H_QH9nipNs" target="_blank">Click here</a></p>
+</section>
+
+<section>
+    <h2>Mongodb one shot for web development <big>Mongodb one shot Tutorial for beginners in hindi</big></h2>
+    <p><a href="https://youtu.be/M1dKYQ7GsTg" target="_blank">Click here</a></p>
+</section>
+
+<section>
+    <h2>Creative coding for web</h2>
+    <p><a href="https://www.youtube.com/@WebDevCampus/shorts" target="_blank">Click here</a></p>
+</section>
+
+<h1>Ai Development</h1>
+
+<section>
+    <h2>Main Playlist for Ai dev</h2>
+    <p><a href="https://www.youtube.com/playlist?list=PLu0W_9lII9agICnT8t4iYVSZ3eykIAOME" target="_blank">Click here</a></p>
+</section>
+
+<section>
+    <h2>Tips Sachdeva Ai for Ai dev</h2>
+    <p><a href="https://www.youtube.com/@sachdevaAI" target="_blank">Click here</a></p>
+</section>
+
+<section>
+    <h2>Guide for making ai Playlist for Ai dev</h2>
+    <p><a href="https://www.youtube.com/@theshreshthkaushik" target="_blank">Click here</a></p>
+</section>
+
+<section>
+    <h2>Neural Network Playlist for Ai dev</h2>
+    <p><a href="https://www.youtube.com/watch?v=ob1yS9g-Zcs&t=1s" target="_blank">Click here</a></p>
+</section>
+
+<section>
+    <h2>NLP Playlist for Ai dev</h2>
+    <p><a href="https://www.youtube.com/watch?v=zlUpTlaxAKI&list=PLKnIA16_RmvZo7fp5kkIth6nRTeQQsjfX" target="_blank">Click here</a></p>
+</section>
+
+<section>
+    <h2>Deep learning Playlist for Ai dev</h2>
+    <p><a href="https://www.youtube.com/watch?v=2dH_qjc9mFg&list=PLKnIA16_RmvYuZauWaPlRTC54KxSNLtNn" target="_blank">Click here</a></p>
+</section>
+
+<section>
+    <h2>Machine learning Playlist for Ai dev</h2>
+    <p><a href="https://www.youtube.com/watch?v=ZftI2fEz0Fw&list=PLKnIA16_Rmvbr7zKYQuBfsVkjoLcJgxHH" target="_blank">Click here</a></p>
+</section>
+
+<section>
+    <h2>Ai assistant making Playlist for Ai dev</h2>
+    <p><a href="https://youtu.be/s_8b5iq4Rvk" target="_blank">Click here</a></p>
+</section>
+
+<h1>Game development</h1>
+
+<section>
+    <h2>C # for Unity Game development</h2>
+    <p><a href="https://www.youtube.com/watch?v=IjqN3GvQSy8" target="_blank">Click here</a></p>
+</section>
+
+<section>
+    <h2>Sunny Gamedev for Game development</h2>
+    <p><a href="https://www.youtube.com/@sunnygamedev" target="_blank">Click here</a></p>
+</section>
+
+<section>
+    <h2>C# for Game development</h2>
+    <p><a href="https://www.youtube.com/watch?v=SuLiu5AK9Ps" target="_blank">Click here</a></p>
+</section>
+
+    <script>
+// SEARCH FILTER
+document.getElementById("search").addEventListener("keyup", function(){
+    let val = this.value.toLowerCase();
+    document.querySelectorAll("section").forEach(sec=>{
+        sec.style.display = sec.innerText.toLowerCase().includes(val) ? "block" : "none";
+    });
+});
+
+// THEME TOGGLE
+function toggleTheme(){
+    document.body.classList.toggle("light");
+}
+
+// SCROLL TO TOP
+const topBtn = document.getElementById("topBtn");
+window.onscroll = ()=>{
+    topBtn.style.display = window.scrollY > 300 ? "block" : "none";
+};
+function scrollToTop(){
+    window.scrollTo({top:0, behavior:"smooth"});
+}
+
+// FAVORITE SYSTEM
+document.querySelectorAll("section").forEach(sec=>{
+    let star = document.createElement("span");
+    star.innerHTML = "⭐";
+    star.classList.add("favorite");
+
+    star.onclick = ()=>{
+        star.classList.toggle("active");
+    };
+
+    sec.appendChild(star);
+});
+
+// MOUSE GLOW
+const glow = document.getElementById("glow");
+document.addEventListener("mousemove",(e)=>{
+    glow.style.left = e.pageX+"px";
+    glow.style.top = e.pageY+"px";
+});
+
+// RIPPLE EFFECT
+document.querySelectorAll("a").forEach(link=>{
+    link.classList.add("ripple");
+
+    link.addEventListener("click",function(e){
+        let circle = document.createElement("span");
+        let x = e.clientX - this.offsetLeft;
+        let y = e.clientY - this.offsetTop;
+
+        circle.style.left = x+"px";
+        circle.style.top = y+"px";
+
+        this.appendChild(circle);
+
+        setTimeout(()=>circle.remove(),600);
+    });
+});
+
+// LINK CLICK COUNTER
+let count = 0;
+document.querySelectorAll("a").forEach(link=>{
+    link.addEventListener("click",()=>{
+        count++;
+        console.log("Links opened:", count);
+    });
+});
+
+    // click sound
+    const sound = document.getElementById("clickSound");
+    document.querySelectorAll("a").forEach(link=>{
+        link.addEventListener("click",()=> sound.play());
+    });
+
+    // scroll animation
+    const sections = document.querySelectorAll("section");
+    window.addEventListener("scroll", ()=>{
+        sections.forEach(sec=>{
+            if(sec.getBoundingClientRect().top < window.innerHeight-50){
+                sec.classList.add("show");
+            }
+        });
+    });
+</script>
+
+</body>
+</html>
